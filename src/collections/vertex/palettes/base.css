@@ -1,7 +1,9 @@
 /*
  * Vertex / shared tokens. Both workspace palettes use the same neutral surfaces, so that the
- * workspace hue is the only chromatic identity on screen. Destructive is an orange-red, kept
- * apart from the garnet workspace red, and always appears with an icon or label.
+ * workspace hue is the only chromatic identity on screen. Destructive is an amber in both
+ * workspaces, kept apart from the garnet workspace red: #edbb00 in dark mode, and a darker
+ * #7a5f00 in light mode so that error text is readable on white. It always appears with an icon
+ * or label.
  */
 :root[data-elements-theme="vertex"] {
   --background: oklch(0.985 0 0);
@@ -18,7 +20,7 @@
   --muted-foreground: oklch(0.43 0 0);
   --accent: oklch(0.925 0 0);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.5 0.18 38);
+  --destructive: #7a5f00;
   --border: oklch(0 0 0 / 12%);
   --input: oklch(0 0 0 / 18%);
   --ring: oklch(0.15 0 0);
@@ -63,7 +65,7 @@
   --muted-foreground: oklch(0.72 0 0);
   --accent: oklch(0.29 0 0);
   --accent-foreground: var(--foreground);
-  --destructive: oklch(0.76 0.14 40);
+  --destructive: #edbb00;
   --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 18%);
   --ring: oklch(0.9 0 0);
