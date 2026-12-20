@@ -4,12 +4,24 @@
   "name": "Cosmo",
   "defaultPalette": "astral",
   "design": {
-    "baseRadius": "1rem",
+    "baseRadius": "0.125rem",
+    "radiusScale": {
+      "sm": 0.6,
+      "md": 0.8,
+      "lg": 1,
+      "xl": 1.4
+    },
     "spacingUnit": "0.25rem",
     "typography": {
-      "heading": "Space Grotesk, Avenir Next, Arial, sans-serif",
-      "sans": "Space Grotesk, Avenir Next, Arial, sans-serif",
-      "mono": "JetBrains Mono, SFMono-Regular, Consolas, monospace"
+      "heading": "Geist, ui-sans-serif, system-ui, sans-serif",
+      "sans": "Geist, ui-sans-serif, system-ui, sans-serif",
+      "mono": "Geist Mono, ui-monospace, SFMono-Regular, Consolas, monospace"
+    },
+    "controlHeights": {
+      "xs": "1.5rem",
+      "sm": "1.75rem",
+      "default": "2rem",
+      "lg": "2.25rem"
     },
     "states": [
       "default",
@@ -19,7 +31,22 @@
       "disabled",
       "invalid"
     ],
-    "primitives": "Semantic HTML and Base UI; geometric headings, mono labels, rounded controls, translucent panels, and an optional full-viewport WebGL backdrop using the jnpl shader."
+    "extensions": [
+      "--workspace",
+      "--workspace-foreground",
+      "--workspace-muted",
+      "--workspace-border",
+      "--magnetar-n",
+      "--magnetar-s",
+      "--sidebar-vignette-center",
+      "--sidebar-vignette-edge",
+      "--shell-corner",
+      "--shell-gap",
+      "--focus-glow",
+      "--active-tint",
+      "--nav-item-radius"
+    ],
+    "primitives": "Semantic HTML and Base UI on flat surfaces with squared corners, ruled tables, and small mono labels. Every palette has the same neutral surfaces and one hue of its own, which is its primary color and its identity color: used for the active page, focus, and a faint sidebar vignette. Destructive is red, except in Magnetar N and Magnetar S, where it is amber."
   },
   "palettes": [
     {
@@ -30,7 +57,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/astral.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/astral.css",
+      "colors": {
+        "light": {
+          "primary": "#6446aa",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#a67ef5",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "solar",
@@ -40,7 +81,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/solar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/solar.css",
+      "colors": {
+        "light": {
+          "primary": "#b84300",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#ff8a1f",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "lunar",
@@ -50,7 +105,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/lunar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/lunar.css",
+      "colors": {
+        "light": {
+          "primary": "#0b7285",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#22c3e6",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "nebular",
@@ -60,7 +129,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/nebular.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/nebular.css",
+      "colors": {
+        "light": {
+          "primary": "#c2187a",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#ff6ec7",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "quasar",
@@ -70,7 +153,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/quasar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/quasar.css",
+      "colors": {
+        "light": {
+          "primary": "#00765c",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#4dffd2",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "pulsar",
@@ -80,7 +177,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/pulsar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/pulsar.css",
+      "colors": {
+        "light": {
+          "primary": "#417505",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "#b0ff2e",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     },
     {
       "id": "stellar",
@@ -90,7 +201,67 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/stellar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/stellar.css",
+      "colors": {
+        "light": {
+          "primary": "oklch(0.2 0 0)",
+          "primaryForeground": "oklch(0.985 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "oklch(0.985 0 0)",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
+    },
+    {
+      "id": "magnetar-n",
+      "name": "Magnetar N",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/magnetar-n.css",
+      "colors": {
+        "light": {
+          "primary": "#a50044",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "oklch(0.65 0.195 7)",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
+    },
+    {
+      "id": "magnetar-s",
+      "name": "Magnetar S",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/magnetar-s.css",
+      "colors": {
+        "light": {
+          "primary": "#004d98",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "oklch(0.66 0.15 255)",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
     }
   ]
 }

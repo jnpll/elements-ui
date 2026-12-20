@@ -1,0 +1,88 @@
+/*
+ * Cosmo / Magnetar N: neutral surfaces with a garnet primary and identity color, the hue of one
+ * pole of a magnetar. It shares every neutral token with Magnetar S, so the two can be the two
+ * workspaces of one product and the hue is the only color that changes. Destructive is
+ * an amber, kept apart from both pole hues: darker in light mode so that error text is readable
+ * on white. In dark mode the sidebar is the page's black, not a raised gray.
+ *
+ * The first selector of each rule lets an app scope the palette to part of the page, for
+ * example a server-rendered shell or a side-by-side preview. Every selector starts at `:root`,
+ * as the collection contract asks, so tools that read palette files find both modes.
+ */
+:root[data-elements-theme="cosmo"] [data-elements-palette="magnetar-n"],
+:root[data-elements-theme="cosmo"][data-elements-palette="magnetar-n"] {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--magnetar-n);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.43 0 0);
+  --accent: oklch(0.925 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: #7a5f00;
+  --border: oklch(0 0 0 / 12%);
+  --input: oklch(0 0 0 / 18%);
+  --ring: oklch(0.15 0 0);
+  --chart-1: oklch(0.17 0 0);
+  --chart-2: oklch(0.35 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.65 0 0);
+  --chart-5: oklch(0.8 0 0);
+  --sidebar: var(--card);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --workspace: var(--magnetar-n);
+  --workspace-foreground: var(--primary-foreground);
+  --workspace-muted: color-mix(in oklch, var(--magnetar-n) 8%, var(--background));
+  --workspace-border: color-mix(in oklch, var(--magnetar-n) 40%, var(--background));
+}
+
+:root[data-elements-theme="cosmo"].dark [data-elements-palette="magnetar-n"],
+:root[data-elements-theme="cosmo"][data-elements-palette="magnetar-n"].dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.19 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.19 0 0);
+  --popover-foreground: var(--foreground);
+  --primary: var(--magnetar-n);
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.29 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: #edbb00;
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.9 0 0);
+  --chart-1: oklch(0.985 0 0);
+  --chart-2: oklch(0.8 0 0);
+  --chart-3: oklch(0.65 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.35 0 0);
+  --sidebar: var(--background);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--accent);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: var(--border);
+  --sidebar-ring: var(--ring);
+  --workspace: var(--magnetar-n);
+  --workspace-foreground: var(--primary-foreground);
+  --workspace-muted: color-mix(in oklch, var(--magnetar-n) 14%, var(--background));
+  --workspace-border: color-mix(in oklch, var(--magnetar-n) 40%, var(--background));
+}

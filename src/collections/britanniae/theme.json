@@ -30,7 +30,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/arthur.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/arthur.css",
+      "colors": {
+        "light": {
+          "primary": "#ad3040",
+          "primaryForeground": "#ffffff",
+          "background": "#fbf7f6",
+          "border": "rgb(151 113 36 / 26%)"
+        },
+        "dark": {
+          "primary": "#dd8791",
+          "primaryForeground": "#2b171e",
+          "background": "#2b171e",
+          "border": "rgb(225 190 103 / 28%)"
+        }
+      }
     },
     {
       "id": "guinevere",
@@ -40,7 +54,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/guinevere.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/guinevere.css",
+      "colors": {
+        "light": {
+          "primary": "#653989",
+          "primaryForeground": "#ffffff",
+          "background": "#fcfbfe",
+          "border": "rgb(25 30 40 / 20%)"
+        },
+        "dark": {
+          "primary": "#d5b4ed",
+          "primaryForeground": "#241d2a",
+          "background": "#241d2a",
+          "border": "rgb(255 255 255 / 22%)"
+        }
+      }
     },
     {
       "id": "merlin",
@@ -50,7 +78,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/merlin.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/merlin.css",
+      "colors": {
+        "light": {
+          "primary": "#e4c65b",
+          "primaryForeground": "#21182e",
+          "background": "#f4effa",
+          "border": "rgb(151 113 36 / 26%)"
+        },
+        "dark": {
+          "primary": "#e4c65b",
+          "primaryForeground": "#21182e",
+          "background": "#21182e",
+          "border": "rgb(225 190 103 / 28%)"
+        }
+      }
     },
     {
       "id": "percival",
@@ -60,7 +102,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/percival.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/percival.css",
+      "colors": {
+        "light": {
+          "primary": "#505963",
+          "primaryForeground": "#ffffff",
+          "background": "#fcfcfd",
+          "border": "rgb(151 113 36 / 26%)"
+        },
+        "dark": {
+          "primary": "#cbd2d8",
+          "primaryForeground": "#20252c",
+          "background": "#20252c",
+          "border": "rgb(225 190 103 / 28%)"
+        }
+      }
     },
     {
       "id": "lancelot",
@@ -70,7 +126,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/lancelot.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/lancelot.css",
+      "colors": {
+        "light": {
+          "primary": "#285b8d",
+          "primaryForeground": "#ffffff",
+          "background": "#fbfcff",
+          "border": "rgb(151 113 36 / 26%)"
+        },
+        "dark": {
+          "primary": "#cbd2d8",
+          "primaryForeground": "#182536",
+          "background": "#182536",
+          "border": "rgb(225 190 103 / 28%)"
+        }
+      }
     },
     {
       "id": "galahad",
@@ -80,7 +150,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/galahad.css"
+      "stylesheet": "@jnpll/elements-ui/collections/britanniae/palettes/galahad.css",
+      "colors": {
+        "light": {
+          "primary": "#4e6859",
+          "primaryForeground": "#ffffff",
+          "background": "#f2f4ef",
+          "border": "rgb(151 113 36 / 26%)"
+        },
+        "dark": {
+          "primary": "#cbd2d8",
+          "primaryForeground": "#212b25",
+          "background": "#212b25",
+          "border": "rgb(225 190 103 / 28%)"
+        }
+      }
     }
   ]
 }

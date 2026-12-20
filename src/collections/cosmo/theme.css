@@ -5,51 +5,73 @@
 @import "./palettes/quasar.css";
 @import "./palettes/pulsar.css";
 @import "./palettes/stellar.css";
+@import "./palettes/magnetar-n.css";
+@import "./palettes/magnetar-s.css";
 
+/*
+ * Cosmo: a dense working theme drawn like an instrument: flat surfaces, squared corners, ruled
+ * grids, and small mono labels. Every palette has the same neutral surfaces and one hue of its
+ * own. That hue is the palette's primary color and its identity color, the `--workspace`
+ * tokens, used for the active page, focus, and a faint sidebar vignette. Magnetar N and
+ * Magnetar S are a pair, so an app can use them as two workspaces of one product.
+ */
 :root[data-elements-theme="cosmo"] {
-  --radius: 1rem;
-  --elements-button-group-radius: 0.75rem;
-  --elements-font-sans: "Space Grotesk", "Avenir Next", Arial, sans-serif;
-  --elements-font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
+  --radius: 0.125rem;
+  --elements-button-group-radius: 0.125rem;
+  --elements-font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --elements-font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --elements-font-heading: var(--elements-font-sans);
-  --cosmo-glass: color-mix(in srgb, var(--card) 84%, transparent);
-  --cosmo-glass-deep: color-mix(in srgb, var(--card) 72%, transparent);
-  --cosmo-glass-edge: color-mix(in srgb, var(--border) 70%, var(--primary) 30%);
-  --cosmo-glass-glint: color-mix(in srgb, var(--primary) 12%, transparent);
+  /* The soft corners of the shell: where the page meets the sidebar and the bar above it. */
+  --shell-corner: 0.75rem;
+  /* The band of sidebar tone around the page, so the sidebar wraps the page. */
+  --shell-gap: 0.5rem;
+  /* How strong the identity-colored glow around a focused control is. The solid line inside it carries the contrast. */
+  --focus-glow: 30%;
+  /* How strong the translucent identity fill behind the active page's sidebar section and tab is. */
+  --active-tint: 12%;
+  /* Sidebar sections and page tabs are rounded, a soft shape in the frame around the page. */
+  --nav-item-radius: 0.375rem;
+  /*
+   * The sidebar vignette: how much identity color its center and its edges carry. On a light
+   * surface the tint is the darker tone, so it sits at the edges.
+   */
+  --sidebar-vignette-center: 0%;
+  --sidebar-vignette-edge: 4%;
+  /*
+   * The two Magnetar pole hues, available under every palette so that an app can show both at
+   * once, for example in a mark with one half per workspace.
+   */
+  --magnetar-n: #a50044;
+  --magnetar-s: #004d98;
+  /* Deprecated: Cosmo no longer uses glass. These keep older host styles readable. */
+  --cosmo-glass: var(--card);
+  --cosmo-glass-deep: var(--card);
+  --cosmo-glass-edge: var(--border);
+  --cosmo-glass-glint: transparent;
 }
 
 :root[data-elements-theme="cosmo"].dark {
-  --cosmo-glass: color-mix(in srgb, var(--card) 76%, transparent);
-  --cosmo-glass-deep: color-mix(in srgb, var(--card) 64%, transparent);
-  --cosmo-glass-glint: color-mix(in srgb, var(--primary) 9%, transparent);
+  /* On a dark surface the center carries the tint and the edges fall off to the plain tone. */
+  --sidebar-vignette-center: 8%;
+  --sidebar-vignette-edge: 0%;
+  /* The garnet and blue are too dark on a dark surface, so dark mode lifts them in the same hues. */
+  --magnetar-n: oklch(0.65 0.195 7);
+  --magnetar-s: oklch(0.66 0.15 255);
 }
 
-[data-elements-theme="cosmo"] body {
-  background-image:
-    url("./stars-light.svg"),
-    radial-gradient(ellipse 65% 32% at 50% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 80%),
-    radial-gradient(ellipse 38% 26% at 100% 70%, color-mix(in srgb, var(--chart-2) 7%, transparent), transparent 85%);
-  background-size: 1500px 900px, auto, auto;
-  background-repeat: repeat, no-repeat, no-repeat;
-  background-attachment: fixed, scroll, scroll;
-  animation: cosmo-star-drift 180s linear infinite;
+/* Identity colors as Tailwind utilities: bg-workspace, text-workspace, fill-magnetar-n. */
+@theme inline {
+  --color-workspace: var(--workspace);
+  --color-workspace-foreground: var(--workspace-foreground);
+  --color-workspace-muted: var(--workspace-muted);
+  --color-workspace-border: var(--workspace-border);
+  --color-magnetar-n: var(--magnetar-n);
+  --color-magnetar-s: var(--magnetar-s);
+  --color-workspace-glow: color-mix(in oklab, var(--workspace) var(--focus-glow), transparent);
+  --color-workspace-active: color-mix(in oklab, var(--workspace) var(--active-tint), transparent);
 }
 
-[data-elements-theme="cosmo"].dark body {
-  background-image:
-    url("./stars-dark.svg"),
-    radial-gradient(ellipse 65% 32% at 50% 0%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 80%),
-    radial-gradient(ellipse 38% 26% at 100% 70%, color-mix(in srgb, var(--chart-2) 7%, transparent), transparent 85%);
-}
-
-@keyframes cosmo-star-drift {
-  to { background-position: 0 -900px, 0 0, 0 0; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  [data-elements-theme="cosmo"] body { animation: none; }
-}
-
+/* The optional WebGL backdrop (CosmoBackdrop) sits behind the page. */
 .cosmo-backdrop {
   position: fixed;
   inset: 0;
@@ -59,74 +81,197 @@
   pointer-events: none;
 }
 
-[data-elements-theme="cosmo"] body:has(.cosmo-backdrop[data-ready="true"]) {
-  animation: none;
+/*
+ * Small mono labels: column heads, group labels, and the shared eyebrow utility. Navigation
+ * items and tabs keep sentence case, because they are read as names and not as field labels.
+ */
+[data-elements-theme="cosmo"] :is(
+  [data-slot="table-head"],
+  [data-slot="sidebar-group-label"],
+  .eyebrow
+) {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
-[data-elements-theme="cosmo"] :is(h1, h2, h3, [data-slot="card-title"], [data-slot="dialog-title"]) {
-  font-family: var(--elements-font-heading);
-  font-weight: 600;
-  letter-spacing: -0.04em;
+/* Records are scanned in rows: a ruled grid, a quiet header band, and tabular figures. */
+[data-elements-theme="cosmo"] [data-slot="table"] {
+  font-variant-numeric: tabular-nums;
+}
+[data-elements-theme="cosmo"] [data-slot="table-container"] {
+  border: 1px solid var(--border);
+}
+[data-elements-theme="cosmo"] [data-slot="table-header"] {
+  background: var(--muted);
+}
+[data-elements-theme="cosmo"] [data-slot="table-head"] {
+  height: 2.25rem;
+  color: var(--muted-foreground);
+}
+[data-elements-theme="cosmo"] :is([data-slot="table-head"], [data-slot="table-cell"]):not(:last-child) {
+  border-right: 1px solid var(--border);
 }
 
-[data-elements-theme="cosmo"] :is(.eyebrow, [data-slot="badge"], [data-slot="tabs-trigger"]) {
-  font-family: var(--elements-font-mono);
-  letter-spacing: 0.1em;
+/*
+ * The sidebar carries a faint workspace-tinted vignette. Both tones are mixed here, on the
+ * sidebar itself, so they follow the palette that surrounds it. The mix is in oklab
+ * so a neutral surface never drags the hue around.
+ */
+[data-elements-theme="cosmo"] :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
+  background: radial-gradient(
+    ellipse farthest-corner at 50% 50%,
+    color-mix(in oklab, var(--workspace) var(--sidebar-vignette-center), var(--sidebar)),
+    color-mix(in oklab, var(--workspace) var(--sidebar-vignette-edge), var(--sidebar))
+  );
 }
 
-[data-elements-theme="cosmo"] :is([data-elements-button], [data-slot="input"], [data-slot="select-trigger"], [data-slot="tabs-list"]) {
-  border-radius: 0.75rem;
+/*
+ * The sidebar wraps the page: a band in the sidebar's edge tone runs between the bar above and
+ * the page and down the page's right side, and the page's two top corners are rounded. The
+ * right band is the page's parent showing through a margin, with the page's right border
+ * inside it. The top band and both corners are one cover drawn on the page region: the band,
+ * the page's top border under it, and each corner with the border drawn through it as an arc.
+ * The cover sticks under the bar, so the page scrolls beneath it and keeps its rounded corners.
+ * It reaches one pixel over the borders on either side, so each arc runs into that line and no
+ * border separates the band from the sidebar.
+ */
+@media (min-width: 768px) {
+  [data-elements-theme="cosmo"] [data-slot="sidebar-wrapper"] {
+    --shell-tone: color-mix(in oklab, var(--workspace) var(--sidebar-vignette-edge), var(--sidebar));
+  }
+
+  [data-elements-theme="cosmo"] :has(> [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"]) {
+    background-color: var(--shell-tone);
+  }
+
+  [data-elements-theme="cosmo"] [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"] {
+    margin-right: var(--shell-gap);
+    border-right: 1px solid var(--border);
+  }
+
+  [data-elements-theme="cosmo"] [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"]::before {
+    content: "";
+    position: sticky;
+    top: var(--top-bar-height, 0px);
+    z-index: 11;
+    flex: none;
+    height: calc(var(--shell-gap) + var(--shell-corner));
+    margin: 0 -1px calc(1px - var(--shell-corner)) -1px;
+    pointer-events: none;
+    background:
+      /* The border, as an arc through each corner. */
+      radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--border) calc(var(--shell-corner) - 0.75px),
+        var(--border) calc(var(--shell-corner) - 0.25px),
+        transparent calc(var(--shell-corner) + 0.25px)
+      ) left top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      radial-gradient(
+        circle at 0% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--border) calc(var(--shell-corner) - 0.75px),
+        var(--border) calc(var(--shell-corner) - 0.25px),
+        transparent calc(var(--shell-corner) + 0.25px)
+      ) right top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      /* The page's top border, between the arcs. */
+      linear-gradient(var(--border), var(--border))
+        left var(--shell-corner) top var(--shell-gap) / calc(100% - 2 * var(--shell-corner)) 1px no-repeat,
+      /* The sidebar tone outside each arc. */
+      radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--shell-tone) calc(var(--shell-corner) - 0.75px)
+      ) left top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      radial-gradient(
+        circle at 0% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--shell-tone) calc(var(--shell-corner) - 0.75px)
+      ) right top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      /* The band. */
+      linear-gradient(var(--shell-tone), var(--shell-tone))
+        left top / 100% calc(var(--shell-gap) + 1px) no-repeat;
+  }
 }
 
-[data-elements-theme="cosmo"] :is([data-slot="card"], [data-slot="alert"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="sheet-content"], [data-slot="hover-card-content"], [data-slot="tooltip-content"]) {
-  border: 1px solid var(--cosmo-glass-edge);
-  border-radius: 1.25rem;
-  background: linear-gradient(155deg,
-    var(--cosmo-glass-glint), transparent 44%),
-    var(--cosmo-glass);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
+/*
+ * Focus takes the identity color everywhere: a solid 1px line, a translucent glow, and the
+ * control's icon and label. Apps draw the same on their own controls with the utilities
+ * ring-workspace-glow, inset-ring-workspace, and text-workspace.
+ *
+ * A focused button: the border turns solid and the glow surrounds it. Buttons on a filled
+ * background (the primary and destructive variants) keep their own label color, and destructive
+ * buttons keep their own focus style.
+ */
+[data-elements-theme="cosmo"] [data-elements-button]:not([data-variant="destructive"]):focus-visible {
+  border-color: var(--workspace);
+  --tw-ring-color: var(--color-workspace-glow);
+}
+
+[data-elements-theme="cosmo"] [data-elements-button]:is(
+  [data-variant="ghost"],
+  [data-variant="outline"],
+  [data-variant="secondary"],
+  [data-variant="link"]
+):focus-visible {
+  color: var(--workspace);
+}
+
+/* Sidebar sections are rounded, like the page's corner beside them. */
+[data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"] {
+  border-radius: var(--nav-item-radius);
+}
+
+/* A focused sidebar section: a solid line inside its edge and the glow around it. */
+[data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"]:focus-visible {
+  color: var(--workspace);
+  box-shadow: inset 0 0 0 1px var(--workspace), 0 0 0 3px var(--color-workspace-glow);
+}
+
+[data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"][data-active]:focus-visible {
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 45%),
-    0 20px 48px -28px color-mix(in srgb, var(--primary) 32%, transparent);
+    inset 2px 0 0 var(--workspace),
+    inset 0 0 0 1px var(--workspace),
+    0 0 0 3px var(--color-workspace-glow);
 }
 
-[data-elements-theme="cosmo"].dark :is([data-slot="card"], [data-slot="alert"], [data-slot="popover-content"], [data-slot="dialog-content"], [data-slot="dropdown-menu-content"], [data-slot="dropdown-menu-sub-content"], [data-slot="select-content"], [data-slot="sheet-content"], [data-slot="hover-card-content"], [data-slot="tooltip-content"]) {
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 9%),
-    0 24px 56px -28px rgb(0 0 0 / 65%),
-    0 12px 40px -30px color-mix(in srgb, var(--primary) 45%, transparent);
+/*
+ * The active page's sidebar section is tinted with the identity color: a translucent fill, a
+ * identity-colored rule on its leading edge, and a identity-colored icon and label. The fill
+ * stays on hover.
+ */
+[data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"][data-active] {
+  background-color: var(--color-workspace-active);
+  color: var(--workspace);
+  box-shadow: inset 2px 0 0 var(--workspace);
 }
 
-[data-elements-theme="cosmo"] [data-slot="tooltip-content"] {
-  color: var(--card-foreground);
+/*
+ * Page tabs (PageTabs) are drawn like sidebar sections: rounded items that float in a bar, with
+ * the same active fill, leading rule, and focus style.
+ */
+[data-elements-theme="cosmo"] :is([data-slot="page-tab"], [data-slot="page-tab-close"]) {
+  border-radius: var(--nav-item-radius);
 }
 
-[data-elements-theme="cosmo"] [data-slot="tooltip-arrow"] {
-  background-color: var(--card);
-  fill: var(--card);
+[data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] {
+  background-color: var(--color-workspace-active);
+  color: var(--workspace);
+  box-shadow: inset 2px 0 0 var(--workspace);
 }
 
-[data-elements-theme="cosmo"] [data-theme-picker] {
-  background: linear-gradient(155deg, var(--cosmo-glass-glint), transparent 48%), color-mix(in srgb, var(--card) 96%, transparent);
-  backdrop-filter: blur(30px) saturate(135%);
-  -webkit-backdrop-filter: blur(30px) saturate(135%);
+[data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] [data-slot="page-tab-close"] {
+  color: var(--workspace);
 }
 
-[data-elements-theme="cosmo"] :is([data-slot="input"], [data-slot="textarea"], [data-slot="select-trigger"], [data-slot="tabs-list"], [data-slot="button"][data-variant="outline"]) {
-  border-color: var(--cosmo-glass-edge);
-  background-color: var(--cosmo-glass-deep);
-  backdrop-filter: blur(12px) saturate(125%);
-  -webkit-backdrop-filter: blur(12px) saturate(125%);
-  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--foreground) 8%, transparent);
+[data-elements-theme="cosmo"] :is([data-slot="page-tab-link"], [data-slot="page-tab-close"]):focus-visible {
+  color: var(--workspace);
 }
 
-[data-elements-theme="cosmo"] :is([data-slot="sidebar-inner"], [data-slot="sidebar-inset"]) {
-  background: var(--cosmo-glass);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-}
-
-[data-elements-theme="cosmo"] [data-slot="button"]:is(:hover, :focus-visible) {
-  box-shadow: 0 8px 24px -14px color-mix(in srgb, var(--primary) 55%, transparent);
+[data-elements-theme="cosmo"] [data-slot="page-tab-link"]:focus-visible::after,
+[data-elements-theme="cosmo"] [data-slot="page-tab-close"]:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--workspace), 0 0 0 3px var(--color-workspace-glow);
 }

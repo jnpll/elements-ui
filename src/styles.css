@@ -209,3 +209,41 @@
 [data-slot="button-group"][data-orientation="vertical"] > [data-slot] ~ [data-slot] {
   border-block-start-width: 0 !important;
 }
+
+/* ------------------------------------------------------------------ */
+/* Palette swatch                                                      */
+/* ------------------------------------------------------------------ */
+/*
+ * A swatch of one palette, for the buttons of a palette picker (see paletteSwatchProps). It is
+ * split on the diagonal: the palette's primary color above, its background color below, a line
+ * in its border color between them, and its border color around it. The label takes the
+ * primary's label color and belongs in the upper part. These rules are outside every layer so
+ * that they win over a button variant's own colors. The second background layer puts the
+ * palette's background under the border, so a translucent border looks as it does in the palette.
+ */
+.palette-swatch {
+  --_swatch-primary: var(--swatch-primary);
+  --_swatch-foreground: var(--swatch-foreground);
+  --_swatch-background: var(--swatch-background);
+  --_swatch-border: var(--swatch-border);
+  --_swatch-split: var(--swatch-split, 70%);
+  color: var(--_swatch-foreground);
+  border-color: var(--_swatch-border);
+  background:
+    linear-gradient(
+      to bottom right,
+      var(--_swatch-primary) calc(var(--_swatch-split) - 0.5px),
+      var(--_swatch-border) calc(var(--_swatch-split) - 0.5px) calc(var(--_swatch-split) + 0.5px),
+      transparent calc(var(--_swatch-split) + 0.5px)
+    ) padding-box,
+    linear-gradient(var(--_swatch-background), var(--_swatch-background)) border-box;
+}
+.dark .palette-swatch {
+  --_swatch-primary: var(--swatch-primary-dark);
+  --_swatch-foreground: var(--swatch-foreground-dark);
+  --_swatch-background: var(--swatch-background-dark);
+  --_swatch-border: var(--swatch-border-dark);
+}
+.palette-swatch:hover { filter: brightness(1.08); }
+/* A mark on the lower part of a swatch, in the palette's primary color: for the check of the active palette. */
+.palette-swatch-mark { color: var(--_swatch-primary); }

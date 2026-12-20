@@ -1,28 +1,39 @@
-/* Cosmo / Nebular: semantic colors; geometry belongs to the theme. */
+/*
+ * Cosmo / Nebular: neutral surfaces with a pink primary and identity color.
+ * It shares every neutral token with the other Cosmo palettes, so the hue is the only color
+ * that changes between them. The hue is deep in light mode, so that a white label and colored
+ * text stay readable, and at full strength in dark mode. Destructive is a red. In dark mode the
+ * sidebar is the page's black, not a raised gray.
+ *
+ * The first selector of each rule lets an app scope the palette to part of the page. Every
+ * selector starts at `:root`, as the collection contract asks, so tools that read palette files
+ * find both modes.
+ */
+:root[data-elements-theme="cosmo"] [data-elements-palette="nebular"],
 :root[data-elements-theme="cosmo"][data-elements-palette="nebular"] {
-  --background: #fff6fc;
-  --foreground: #532754;
-  --card: color-mix(in srgb, #fff6fc, white 75%);
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.17 0 0);
+  --card: oklch(1 0 0);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: oklch(1 0 0);
   --popover-foreground: var(--foreground);
-  --primary: #994e9c;
-  --primary-foreground: #ffffff;
-  --secondary: color-mix(in srgb, #994e9c, white 90%);
+  --primary: #c2187a;
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.945 0 0);
   --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: color-mix(in srgb, #532754, white 30%);
-  --accent: color-mix(in srgb, #ee8dc5, white 84%);
+  --muted: oklch(0.945 0 0);
+  --muted-foreground: oklch(0.43 0 0);
+  --accent: oklch(0.925 0 0);
   --accent-foreground: var(--foreground);
   --destructive: #a93642;
-  --border: color-mix(in srgb, #532754, transparent 78%);
-  --input: var(--border);
-  --ring: #994e9c;
-  --chart-1: var(--primary);
-  --chart-2: #ee8dc5;
-  --chart-3: #7390a0;
-  --chart-4: #8a9d82;
-  --chart-5: #a68b80;
+  --border: oklch(0 0 0 / 12%);
+  --input: oklch(0 0 0 / 18%);
+  --ring: oklch(0.15 0 0);
+  --chart-1: oklch(0.17 0 0);
+  --chart-2: oklch(0.35 0 0);
+  --chart-3: oklch(0.5 0 0);
+  --chart-4: oklch(0.65 0 0);
+  --chart-5: oklch(0.8 0 0);
   --sidebar: var(--card);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
@@ -31,33 +42,38 @@
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+  --workspace: var(--primary);
+  --workspace-foreground: var(--primary-foreground);
+  --workspace-muted: color-mix(in oklch, var(--primary) 8%, var(--background));
+  --workspace-border: color-mix(in oklch, var(--primary) 40%, var(--background));
 }
 
+:root[data-elements-theme="cosmo"].dark [data-elements-palette="nebular"],
 :root[data-elements-theme="cosmo"][data-elements-palette="nebular"].dark {
-  --background: #231329;
-  --foreground: #f6f4f3;
-  --card: color-mix(in srgb, #231329, white 6%);
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.19 0 0);
   --card-foreground: var(--foreground);
-  --popover: var(--card);
+  --popover: oklch(0.19 0 0);
   --popover-foreground: var(--foreground);
-  --primary: #f4b6ed;
-  --primary-foreground: #231329;
-  --secondary: color-mix(in srgb, #231329, #f4b6ed 17%);
+  --primary: #ff6ec7;
+  --primary-foreground: oklch(0.16 0 0);
+  --secondary: oklch(0.25 0 0);
   --secondary-foreground: var(--foreground);
-  --muted: var(--secondary);
-  --muted-foreground: color-mix(in srgb, #f6f4f3, #231329 30%);
-  --accent: color-mix(in srgb, #231329, #c37bda 22%);
+  --muted: oklch(0.25 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.29 0 0);
   --accent-foreground: var(--foreground);
   --destructive: #ff9aa3;
-  --border: color-mix(in srgb, #f6f4f3, transparent 72%);
-  --input: var(--border);
-  --ring: #f4b6ed;
-  --chart-1: var(--primary);
-  --chart-2: #c37bda;
-  --chart-3: #a1bfd1;
-  --chart-4: #b0ca9d;
-  --chart-5: #d1ad9f;
-  --sidebar: var(--card);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 18%);
+  --ring: oklch(0.9 0 0);
+  --chart-1: oklch(0.985 0 0);
+  --chart-2: oklch(0.8 0 0);
+  --chart-3: oklch(0.65 0 0);
+  --chart-4: oklch(0.5 0 0);
+  --chart-5: oklch(0.35 0 0);
+  --sidebar: var(--background);
   --sidebar-foreground: var(--foreground);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
@@ -65,4 +81,8 @@
   --sidebar-accent-foreground: var(--foreground);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+  --workspace: var(--primary);
+  --workspace-foreground: var(--primary-foreground);
+  --workspace-muted: color-mix(in oklch, var(--primary) 14%, var(--background));
+  --workspace-border: color-mix(in oklch, var(--primary) 40%, var(--background));
 }

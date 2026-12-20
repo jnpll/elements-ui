@@ -144,7 +144,7 @@ the script updates its attributes. The registry export also provides
 
 ## Add components
 
-The library contains 57 component modules. Alongside the original Button, Badge,
+The library contains 60 component modules. Alongside the original Button, Badge,
 Card, GlassPanel, Tabs, Tooltip, Separator, and ScrollArea, it now includes:
 
 - Forms: Input, Textarea, Checkbox, RadioGroup, Switch, Select, NativeSelect,
@@ -152,10 +152,10 @@ Card, GlassPanel, Tabs, Tooltip, Separator, and ScrollArea, it now includes:
 - Overlays: Dialog, AlertDialog, Sheet, Drawer, Popover, HoverCard, DropdownMenu,
   ContextMenu, and Menubar.
 - Navigation: Accordion, Collapsible, Breadcrumb, NavigationMenu, Pagination,
-  Sidebar, and Command.
+  Sidebar, Command, and PageTabs (closable tabs for open pages).
 - Display and layout: Avatar, AspectRatio, Carousel, Chart, Table, Resizable,
   Calendar, Item, and ButtonGroup.
-- Feedback and actions: Alert, Empty, Progress, Skeleton, Spinner, Kbd, Toggle,
+- Feedback and actions: Alert, Empty, Progress, ProgressRing, Skeleton, Spinner, Kbd, Toggle,
   ToggleGroup, and Sonner notifications.
 
 `Toaster` accepts a `theme` prop and does not require a Next.js theme provider.
@@ -171,6 +171,16 @@ to `src/index.ts`, and install any required runtime dependencies here. Exported
 component files are available as `@jnpll/elements-ui/<name>` after building.
 
 ## Release
+
+Unreleased: Cosmo is redrawn as a flat instrument theme with squared corners, a
+tinted sidebar, and identity-colored focus and active states. Every Cosmo palette now
+has the same neutral surfaces and one hue of its own, in place of tinted surfaces. It gains the
+Magnetar N and Magnetar S palettes and the `PageTabs` and `ProgressRing`
+components. `ThemeSelector` draws each palette's button as a swatch of that palette,
+primary above a diagonal and background below, from the new `colors` entry of
+the catalog. Migration: Cosmo no longer draws glass panels or a starfield, its
+star images are no longer exported, and its preferred fonts are Geist and Geist
+Mono. The `--cosmo-glass*` tokens remain as flat aliases.
 
 Version 0.4.1 adds the Cosmo and Pantheon collections and a subtle paper-grain
 surface to Britanniae. The Britanniae texture asset is exported for consumers.

@@ -19,13 +19,13 @@ const provider = await import("@jnpll/elements-ui/theme-provider");
 assert.equal(root.ElementsThemeProvider, provider.ElementsThemeProvider);
 assert.equal(root.useElementsTheme, provider.useElementsTheme);
 assert.equal(typeof root.ThemeSelector, "function");
-assert.equal(themeAPI.elementsThemes.length, 5);
+assert.equal(themeAPI.elementsThemes.length, 4);
 assert.equal(typeof themeAPI.getElementsThemeScript(), "string");
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "britanniae", palette: "merlin" }), { theme: "britanniae", palette: "merlin" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "cosmo", palette: "astral" }), { theme: "cosmo", palette: "astral" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "pantheon", palette: "isis" }), { theme: "pantheon", palette: "isis" });
-assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "vertex", palette: "blue" }), { theme: "vertex", palette: "blue" });
-assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "vertex", palette: "purple" }), { theme: "vertex", palette: "red" });
+assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "cosmo", palette: "magnetar-s" }), { theme: "cosmo", palette: "magnetar-s" });
+assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "cosmo", palette: "magnetar-w" }), { theme: "cosmo", palette: "astral" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "portfolio", palette: "base" }), { theme: "alpha", palette: "001" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "alpha", palette: "base" }), { theme: "alpha", palette: "000" });
 for (const [stored, expectedPalette] of [[{ theme: "alpha", palette: "base" }, "000"], [{ theme: "portfolio", palette: "base" }, "001"]]) {
@@ -39,7 +39,6 @@ await readFile(new URL("../dist/themes/index.d.ts", import.meta.url));
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /britanniae\/theme.css/);
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /cosmo\/theme.css/);
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /pantheon\/theme.css/);
-assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /vertex\/theme.css/);
 const { Pattern } = await import("@jnpll/elements-ui/pattern");
 assert.equal(root.Pattern, Pattern);
 for (const pattern of ["dots", "grid", "none"]) {
@@ -130,7 +129,10 @@ for (const palette of britanniae.palettes) {
 }
 await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/britanniae/theme.css")), "utf8");
 await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/britanniae/paper-grain.svg")), "utf8");
-for (const [id, elements] of [["cosmo", [2, 10, 18, 36, 54, 86, 118]], ["pantheon", [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 39, 40, 41]]]) {
+// Cosmo palettes also carry an identity color. Magnetar N and S have no periodic-table tile yet.
+const identityTokens = ["--workspace", "--workspace-border", "--workspace-foreground", "--workspace-muted"];
+for (const [id, elements, extraTokens] of [["cosmo", [2, 10, 18, 36, 54, 86, 118, undefined, undefined], identityTokens], ["pantheon", [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 39, 40, 41], []]]) {
+  const paletteTokens = [...expectedTokens, ...extraTokens].sort();
   const theme = JSON.parse(await readFile(new URL(import.meta.resolve(`@jnpll/elements-ui/collections/${id}/theme.json`)), "utf8"));
   assert.deepEqual(theme.palettes.map(palette => palette.element), elements);
   assert.ok(theme.palettes.some(palette => palette.id === theme.defaultPalette));
@@ -138,10 +140,46 @@ for (const [id, elements] of [["cosmo", [2, 10, 18, 36, 54, 86, 118]], ["pantheo
     const css = await readFile(new URL(import.meta.resolve(palette.stylesheet)), "utf8");
     const [light, dark] = css.split(/:root[^\n]+\.dark\s*\{/);
     assert.ok(dark, `${id}/${palette.id} must support dark mode`);
-    assert.deepEqual(tokenNames(light), expectedTokens);
-    assert.deepEqual(tokenNames(dark), expectedTokens);
+    assert.deepEqual(tokenNames(light), paletteTokens);
+    assert.deepEqual(tokenNames(dark), paletteTokens);
     assert.ok(!css.includes("--radius:"), "Palettes must not change geometry");
   }
   await readFile(new URL(import.meta.resolve(`@jnpll/elements-ui/collections/${id}/theme.css`)), "utf8");
 }
+const cosmoThemeCSS = await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/cosmo/theme.css")), "utf8");
+assert.match(cosmoThemeCSS, /--radius: 0\.125rem;/);
+assert.match(cosmoThemeCSS, /--magnetar-n: #a50044;/);
+assert.match(cosmoThemeCSS, /--magnetar-s: #004d98;/);
+assert.doesNotMatch(cosmoThemeCSS, /backdrop-filter|stars-/, "Cosmo is flat: no glass and no starfield");
+// Every Cosmo palette has the same neutral surfaces. Only the hue (primary) and destructive differ:
+// destructive is amber in the Magnetar palettes and red in the others.
+const cosmoCatalog = JSON.parse(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/cosmo/theme.json")), "utf8"));
+const neutralTokens = css => css.split("\n").filter(line => /^\s+--/.test(line) && !/--(primary|workspace|workspace-muted|workspace-border|destructive):/.test(line) && !/--primary-foreground:/.test(line)).join("\n");
+let cosmoNeutrals;
+for (const palette of cosmoCatalog.palettes) {
+  const css = await readFile(new URL(import.meta.resolve(palette.stylesheet)), "utf8");
+  cosmoNeutrals ??= neutralTokens(css);
+  assert.equal(neutralTokens(css), cosmoNeutrals, `cosmo/${palette.id} must share the neutral surfaces`);
+  assert.match(css, palette.id.startsWith("magnetar-") ? /--destructive: #7a5f00;[^]*--destructive: #edbb00;/ : /--destructive: #a93642;[^]*--destructive: #ff9aa3;/);
+}
+for (const pole of ["n", "s"]) {
+  const css = await readFile(new URL(import.meta.resolve(`@jnpll/elements-ui/collections/cosmo/palettes/magnetar-${pole}.css`)), "utf8");
+  assert.match(css, new RegExp(`--workspace: var\\(--magnetar-${pole}\\);`));
+  assert.match(css, new RegExp(`\\[data-elements-theme="cosmo"\\] \\[data-elements-palette="magnetar-${pole}"\\]`), "Magnetar palettes can be scoped to part of a page");
+}
+// Each palette's catalog colors are the primary colors of its stylesheet, so a picker can draw a true swatch.
+for (const theme of themeAPI.elementsThemes) {
+  for (const palette of theme.palettes) {
+    const css = await readFile(new URL(import.meta.resolve(palette.stylesheet)), "utf8");
+    const declared = [...css.matchAll(/--(?:primary|primary-foreground):\s*([^;]+);/g)].map(match => match[1]);
+    const [lightBackground, darkBackground] = [...css.matchAll(/^\s*--background:\s*([^;]+);/gm)].map(match => match[1]);
+    const [lightBorder, darkBorder] = [...css.matchAll(/^\s*--border:\s*([^;]+);/gm)].map(match => match[1]);
+    const pole = /^var\(--magnetar-([ns])\)$/.exec(declared[0])?.[1];
+    const resolved = pole ? [...cosmoThemeCSS.matchAll(new RegExp(`--magnetar-${pole}: ([^;]+);`, "g"))].map(match => match[1]) : [declared[0], declared[2]];
+    assert.deepEqual(palette.colors, { light: { primary: resolved[0], primaryForeground: declared[1], background: lightBackground, border: lightBorder }, dark: { primary: resolved[1], primaryForeground: declared[3], background: darkBackground, border: darkBorder } }, `${theme.id}/${palette.id} catalog colors must match its stylesheet`);
+    assert.equal(themeAPI.paletteSwatchProps(palette).className, "palette-swatch");
+    assert.equal(themeAPI.paletteSwatchProps(palette).style["--swatch-border-dark"], darkBorder);
+  }
+}
+assert.match(styles, /\.palette-swatch \{[^]*to bottom right/, "styles.css must draw the palette swatch");
 console.log(`Verified ${files.length} component exports, type declarations, root exports, and hooks.`);

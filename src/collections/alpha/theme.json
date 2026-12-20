@@ -17,7 +17,7 @@
     "primitives": "Semantic HTML and Base UI with neutral monochrome palettes. 000 is flat; 001 uses restrained translucent surfaces and rounded controls. Only destructive actions use red."
   },
   "palettes": [
-    { "id": "000", "name": "000", "element": 1, "modes": ["light", "dark"], "stylesheet": "@jnpll/elements-ui/collections/alpha/palettes/000.css" },
-    { "id": "001", "name": "001", "element": 8, "modes": ["light", "dark"], "stylesheet": "@jnpll/elements-ui/collections/alpha/palettes/001.css" }
+    { "id": "000", "name": "000", "element": 1, "modes": ["light", "dark"], "stylesheet": "@jnpll/elements-ui/collections/alpha/palettes/000.css", "colors": { "light": { "primary": "oklch(0.2 0 0)", "primaryForeground": "oklch(0.985 0 0)", "background": "oklch(0.975 0 0)", "border": "oklch(0 0 0 / 12%)" }, "dark": { "primary": "oklch(0.985 0 0)", "primaryForeground": "oklch(0.16 0 0)", "background": "#000", "border": "oklch(1 0 0 / 10%)" } } },
+    { "id": "001", "name": "001", "element": 8, "modes": ["light", "dark"], "stylesheet": "@jnpll/elements-ui/collections/alpha/palettes/001.css", "colors": { "light": { "primary": "#1d1d1d", "primaryForeground": "#fff", "background": "#f5f5f5", "border": "rgb(29 29 29 / 12%)" }, "dark": { "primary": "#f5f5f5", "primaryForeground": "#000", "background": "#000", "border": "rgb(245 245 245 / 14%)" } } }
   ]
 }

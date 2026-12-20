@@ -30,7 +30,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/apollo.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/apollo.css",
+      "colors": {
+        "light": {
+          "primary": "#986622",
+          "primaryForeground": "#ffffff",
+          "background": "#fffcf5",
+          "border": "color-mix(in srgb, #422f16, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#f5cb72",
+          "primaryForeground": "#21190f",
+          "background": "#21190f",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "artemis",
@@ -40,7 +54,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/artemis.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/artemis.css",
+      "colors": {
+        "light": {
+          "primary": "#397155",
+          "primaryForeground": "#ffffff",
+          "background": "#f8fbf7",
+          "border": "color-mix(in srgb, #253d30, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#b1ddb9",
+          "primaryForeground": "#111f1a",
+          "background": "#111f1a",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "loki",
@@ -50,7 +78,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/loki.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/loki.css",
+      "colors": {
+        "light": {
+          "primary": "#57732d",
+          "primaryForeground": "#ffffff",
+          "background": "#f8fbf5",
+          "border": "color-mix(in srgb, #2c3c21, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#c8e074",
+          "primaryForeground": "#172012",
+          "background": "#172012",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "freya",
@@ -60,7 +102,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/freya.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/freya.css",
+      "colors": {
+        "light": {
+          "primary": "#a24f70",
+          "primaryForeground": "#ffffff",
+          "background": "#fff8f9",
+          "border": "color-mix(in srgb, #552c3c, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#ffc0d5",
+          "primaryForeground": "#281821",
+          "background": "#281821",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "ishtar",
@@ -70,7 +126,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/ishtar.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/ishtar.css",
+      "colors": {
+        "light": {
+          "primary": "#7651a1",
+          "primaryForeground": "#ffffff",
+          "background": "#faf8ff",
+          "border": "color-mix(in srgb, #3d315c, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#d5b6f4",
+          "primaryForeground": "#1b162b",
+          "background": "#1b162b",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "shiva",
@@ -80,7 +150,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/shiva.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/shiva.css",
+      "colors": {
+        "light": {
+          "primary": "#375eaa",
+          "primaryForeground": "#ffffff",
+          "background": "#f6f9ff",
+          "border": "color-mix(in srgb, #263b68, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#a9c4ff",
+          "primaryForeground": "#121c31",
+          "background": "#121c31",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "kali",
@@ -90,7 +174,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/kali.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/kali.css",
+      "colors": {
+        "light": {
+          "primary": "#a43b50",
+          "primaryForeground": "#ffffff",
+          "background": "#fff8f7",
+          "border": "color-mix(in srgb, #522933, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#ffb1bf",
+          "primaryForeground": "#271418",
+          "background": "#271418",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "hades",
@@ -100,7 +198,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/hades.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/hades.css",
+      "colors": {
+        "light": {
+          "primary": "#635071",
+          "primaryForeground": "#ffffff",
+          "background": "#f8f7fa",
+          "border": "color-mix(in srgb, #383047, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#c8b5d9",
+          "primaryForeground": "#18141e",
+          "background": "#18141e",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "amun-ra",
@@ -110,7 +222,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/amun-ra.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/amun-ra.css",
+      "colors": {
+        "light": {
+          "primary": "#a56b21",
+          "primaryForeground": "#ffffff",
+          "background": "#fffbf2",
+          "border": "color-mix(in srgb, #51371b, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#ffd587",
+          "primaryForeground": "#251b10",
+          "background": "#251b10",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "anubis",
@@ -120,7 +246,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/anubis.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/anubis.css",
+      "colors": {
+        "light": {
+          "primary": "#706044",
+          "primaryForeground": "#ffffff",
+          "background": "#f8f7f3",
+          "border": "color-mix(in srgb, #393326, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#e2c483",
+          "primaryForeground": "#171611",
+          "background": "#171611",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "osiris",
@@ -130,7 +270,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/osiris.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/osiris.css",
+      "colors": {
+        "light": {
+          "primary": "#2d7669",
+          "primaryForeground": "#ffffff",
+          "background": "#f6fbfa",
+          "border": "color-mix(in srgb, #214840, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#a2e4ce",
+          "primaryForeground": "#102320",
+          "background": "#102320",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "horus",
@@ -140,7 +294,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/horus.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/horus.css",
+      "colors": {
+        "light": {
+          "primary": "#3d77a8",
+          "primaryForeground": "#ffffff",
+          "background": "#f5faff",
+          "border": "color-mix(in srgb, #284563, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#a9dfff",
+          "primaryForeground": "#122131",
+          "background": "#122131",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     },
     {
       "id": "isis",
@@ -150,7 +318,21 @@
         "light",
         "dark"
       ],
-      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/isis.css"
+      "stylesheet": "@jnpll/elements-ui/collections/pantheon/palettes/isis.css",
+      "colors": {
+        "light": {
+          "primary": "#585aa3",
+          "primaryForeground": "#ffffff",
+          "background": "#f9f8ff",
+          "border": "color-mix(in srgb, #34365e, transparent 78%)"
+        },
+        "dark": {
+          "primary": "#c4c7ff",
+          "primaryForeground": "#18192e",
+          "background": "#18192e",
+          "border": "color-mix(in srgb, #f6f4f3, transparent 72%)"
+        }
+      }
     }
   ]
 }
