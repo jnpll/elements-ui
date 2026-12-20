@@ -172,6 +172,10 @@ component files are available as `@jnpll/elements-ui/<name>` after building.
 
 ## Release
 
+Version 0.6.1 removes the identity-colored rule from the leading edge of Cosmo's
+active sidebar item and active page tab. Both keep their tinted fill and their
+identity-colored icon and label.
+
 Version 0.6.0 redraws Cosmo as a flat instrument theme with squared corners, a
 tinted sidebar, and identity-colored focus and active states. Every Cosmo palette now
 has the same neutral surfaces and one hue of its own, in place of tinted surfaces. It gains the

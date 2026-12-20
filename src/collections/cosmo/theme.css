@@ -231,27 +231,18 @@
   box-shadow: inset 0 0 0 1px var(--workspace), 0 0 0 3px var(--color-workspace-glow);
 }
 
-[data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"][data-active]:focus-visible {
-  box-shadow:
-    inset 2px 0 0 var(--workspace),
-    inset 0 0 0 1px var(--workspace),
-    0 0 0 3px var(--color-workspace-glow);
-}
-
 /*
- * The active page's sidebar section is tinted with the identity color: a translucent fill, a
- * identity-colored rule on its leading edge, and a identity-colored icon and label. The fill
- * stays on hover.
+ * The active page's sidebar section is tinted with the identity color: a translucent fill and an
+ * identity-colored icon and label. The fill stays on hover.
  */
 [data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"][data-active] {
   background-color: var(--color-workspace-active);
   color: var(--workspace);
-  box-shadow: inset 2px 0 0 var(--workspace);
 }
 
 /*
  * Page tabs (PageTabs) are drawn like sidebar sections: rounded items that float in a bar, with
- * the same active fill, leading rule, and focus style.
+ * the same active fill and focus style.
  */
 [data-elements-theme="cosmo"] :is([data-slot="page-tab"], [data-slot="page-tab-close"]) {
   border-radius: var(--nav-item-radius);
@@ -260,7 +251,6 @@
 [data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] {
   background-color: var(--color-workspace-active);
   color: var(--workspace);
-  box-shadow: inset 2px 0 0 var(--workspace);
 }
 
 [data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] [data-slot="page-tab-close"] {
