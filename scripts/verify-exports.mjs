@@ -82,9 +82,10 @@ for (const palette of alpha.palettes) {
 }
 const alphaThemeCSS = await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/alpha/theme.css")), "utf8");
 assert.match(alphaThemeCSS, /\[data-elements-palette="001"\]/);
-assert.match(alphaThemeCSS, /backdrop-filter: blur\(16px\)/);
-assert.match(alphaThemeCSS, /data-size=\"icon\"/);
-assert.match(alphaThemeCSS, /--alpha-primary-fill: linear-gradient\(180deg, #fff, #e8e8e8\)/);
+// Alpha 001 draws liquid glass: secondary and outline buttons blur what is behind them, and buttons lift on hover.
+assert.match(alphaThemeCSS, /--alpha-glass-fill:/);
+assert.match(alphaThemeCSS, /backdrop-filter: blur\(18px\) saturate\(140%\)/);
+assert.match(alphaThemeCSS, /\[data-elements-button\]:not\(:disabled\):hover \{\s*transform: translateY\(-2px\);/);
 const alpha001 = await readFile(new URL(import.meta.resolve(alpha.palettes[1].stylesheet)), "utf8");
 assert.doesNotMatch(alpha001, /#(?:f5f3ed|508df9|ed65aa|50e6d2|b99839)/i);
 assert.match(alpha001, /--destructive: #ae2638;/);
