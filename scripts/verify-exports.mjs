@@ -19,11 +19,13 @@ const provider = await import("@jnpll/elements-ui/theme-provider");
 assert.equal(root.ElementsThemeProvider, provider.ElementsThemeProvider);
 assert.equal(root.useElementsTheme, provider.useElementsTheme);
 assert.equal(typeof root.ThemeSelector, "function");
-assert.equal(themeAPI.elementsThemes.length, 4);
+assert.equal(themeAPI.elementsThemes.length, 5);
 assert.equal(typeof themeAPI.getElementsThemeScript(), "string");
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "britanniae", palette: "merlin" }), { theme: "britanniae", palette: "merlin" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "cosmo", palette: "astral" }), { theme: "cosmo", palette: "astral" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "pantheon", palette: "isis" }), { theme: "pantheon", palette: "isis" });
+assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "vertex", palette: "blue" }), { theme: "vertex", palette: "blue" });
+assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "vertex", palette: "purple" }), { theme: "vertex", palette: "red" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "portfolio", palette: "base" }), { theme: "alpha", palette: "001" });
 assert.deepEqual(themeAPI.resolveThemeSelection({ theme: "alpha", palette: "base" }), { theme: "alpha", palette: "000" });
 for (const [stored, expectedPalette] of [[{ theme: "alpha", palette: "base" }, "000"], [{ theme: "portfolio", palette: "base" }, "001"]]) {
@@ -37,6 +39,7 @@ await readFile(new URL("../dist/themes/index.d.ts", import.meta.url));
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /britanniae\/theme.css/);
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /cosmo\/theme.css/);
 assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /pantheon\/theme.css/);
+assert.match(await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/themes.css")), "utf8"), /vertex\/theme.css/);
 const { Pattern } = await import("@jnpll/elements-ui/pattern");
 assert.equal(root.Pattern, Pattern);
 for (const pattern of ["dots", "grid", "none"]) {

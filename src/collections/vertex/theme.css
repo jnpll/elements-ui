@@ -1,0 +1,204 @@
+@import "./palettes/base.css";
+@import "./palettes/red.css";
+@import "./palettes/blue.css";
+
+/*
+ * Vertex: a dense, neutral working theme for a security workspace, drawn like an instrument:
+ * squared corners, ruled grids, and small mono labels. Red and Blue are the two workspace
+ * palettes. They share every neutral token and differ only in the workspace tokens.
+ */
+:root[data-elements-theme="vertex"] {
+  --radius: 0.125rem;
+  --elements-button-group-radius: 0.125rem;
+  /* The one soft corner in the shell: where the page meets the sidebar and the bar above it. */
+  --shell-corner: 0.75rem;
+  /* The band of sidebar tone between the bar above and the page, so the sidebar wraps the page. */
+  --shell-gap: 0.5rem;
+  /* How strong the workspace glow around a focused control is. The solid line inside it carries the contrast. */
+  --focus-glow: 30%;
+  /* How strong the translucent workspace fill behind the active page's sidebar section and tab is. */
+  --active-tint: 12%;
+  /* Sidebar sections are rounded, a soft shape in the frame around the page. */
+  --nav-item-radius: 0.375rem;
+}
+
+/* Workspace and brand colors as Tailwind utilities: bg-workspace, text-workspace, fill-vertex-red. */
+@theme inline {
+  --color-workspace: var(--workspace);
+  --color-workspace-foreground: var(--workspace-foreground);
+  --color-workspace-muted: var(--workspace-muted);
+  --color-workspace-border: var(--workspace-border);
+  --color-vertex-red: var(--vertex-red);
+  --color-vertex-blue: var(--vertex-blue);
+  --color-vertex-neutral: var(--vertex-neutral);
+  --color-workspace-glow: color-mix(in oklab, var(--workspace) var(--focus-glow), transparent);
+  --color-workspace-active: color-mix(in oklab, var(--workspace) var(--active-tint), transparent);
+}
+
+/*
+ * Small mono labels: column heads, group labels, and the shared eyebrow utility. Navigation
+ * items and tabs keep sentence case, because they are read as names and not as field labels.
+ */
+[data-elements-theme="vertex"] :is(
+  [data-slot="table-head"],
+  [data-slot="sidebar-group-label"],
+  .eyebrow
+) {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Records are scanned in rows: a ruled grid, a quiet header band, and tabular figures. */
+[data-elements-theme="vertex"] [data-slot="table"] {
+  font-variant-numeric: tabular-nums;
+}
+[data-elements-theme="vertex"] [data-slot="table-container"] {
+  border: 1px solid var(--border);
+}
+[data-elements-theme="vertex"] [data-slot="table-header"] {
+  background: var(--muted);
+}
+[data-elements-theme="vertex"] [data-slot="table-head"] {
+  height: 2.25rem;
+  color: var(--muted-foreground);
+}
+[data-elements-theme="vertex"] :is([data-slot="table-head"], [data-slot="table-cell"]):not(:last-child) {
+  border-right: 1px solid var(--border);
+}
+
+/*
+ * The sidebar carries a faint workspace-tinted vignette. Both tones are mixed here, on the
+ * sidebar itself, so they follow the workspace palette that surrounds it. The mix is in oklab
+ * so a neutral surface never drags the hue around.
+ */
+[data-elements-theme="vertex"] :is([data-slot="sidebar-inner"], [data-slot="sidebar"][data-mobile="true"]) {
+  background: radial-gradient(
+    ellipse farthest-corner at 50% 50%,
+    color-mix(in oklab, var(--workspace) var(--sidebar-vignette-center), var(--sidebar)),
+    color-mix(in oklab, var(--workspace) var(--sidebar-vignette-edge), var(--sidebar))
+  );
+}
+
+/*
+ * The sidebar wraps the page: a band in the sidebar's edge tone runs between the bar above and
+ * the page and down the page's right side, and the page's two top corners are rounded. The
+ * right band is the page's parent showing through a margin, with the page's right border
+ * inside it. The top band and both corners are one cover drawn on the page region: the band,
+ * the page's top border under it, and each corner with the border drawn through it as an arc.
+ * The cover sticks under the bar, so the page scrolls beneath it and keeps its rounded corners.
+ * It reaches one pixel over the borders on either side, so each arc runs into that line and no
+ * border separates the band from the sidebar.
+ */
+@media (min-width: 768px) {
+  [data-elements-theme="vertex"] [data-slot="sidebar-wrapper"] {
+    --shell-tone: color-mix(in oklab, var(--workspace) var(--sidebar-vignette-edge), var(--sidebar));
+  }
+
+  [data-elements-theme="vertex"] :has(> [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"]) {
+    background-color: var(--shell-tone);
+  }
+
+  [data-elements-theme="vertex"] [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"] {
+    margin-right: var(--shell-gap);
+    border-right: 1px solid var(--border);
+  }
+
+  [data-elements-theme="vertex"] [data-slot="sidebar"][data-side="left"][data-variant="sidebar"] ~ [data-slot="sidebar-inset"]::before {
+    content: "";
+    position: sticky;
+    top: var(--top-bar-height, 0px);
+    z-index: 11;
+    flex: none;
+    height: calc(var(--shell-gap) + var(--shell-corner));
+    margin: 0 -1px calc(1px - var(--shell-corner)) -1px;
+    pointer-events: none;
+    background:
+      /* The border, as an arc through each corner. */
+      radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--border) calc(var(--shell-corner) - 0.75px),
+        var(--border) calc(var(--shell-corner) - 0.25px),
+        transparent calc(var(--shell-corner) + 0.25px)
+      ) left top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      radial-gradient(
+        circle at 0% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--border) calc(var(--shell-corner) - 0.75px),
+        var(--border) calc(var(--shell-corner) - 0.25px),
+        transparent calc(var(--shell-corner) + 0.25px)
+      ) right top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      /* The page's top border, between the arcs. */
+      linear-gradient(var(--border), var(--border))
+        left var(--shell-corner) top var(--shell-gap) / calc(100% - 2 * var(--shell-corner)) 1px no-repeat,
+      /* The sidebar tone outside each arc. */
+      radial-gradient(
+        circle at 100% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--shell-tone) calc(var(--shell-corner) - 0.75px)
+      ) left top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      radial-gradient(
+        circle at 0% 100%,
+        transparent calc(var(--shell-corner) - 1.25px),
+        var(--shell-tone) calc(var(--shell-corner) - 0.75px)
+      ) right top var(--shell-gap) / var(--shell-corner) var(--shell-corner) no-repeat,
+      /* The band. */
+      linear-gradient(var(--shell-tone), var(--shell-tone))
+        left top / 100% calc(var(--shell-gap) + 1px) no-repeat;
+  }
+}
+
+/*
+ * Focus takes the workspace color everywhere: a solid 1px line, a translucent glow, and the
+ * control's icon and label. Apps draw the same on their own controls with the utilities
+ * ring-workspace-glow, inset-ring-workspace, and text-workspace.
+ *
+ * A focused button: the border turns solid and the glow surrounds it. Buttons on a filled
+ * background (the primary and destructive variants) keep their own label color, and destructive
+ * buttons keep their own focus style.
+ */
+[data-elements-theme="vertex"] [data-elements-button]:not([data-variant="destructive"]):focus-visible {
+  border-color: var(--workspace);
+  --tw-ring-color: var(--color-workspace-glow);
+}
+
+[data-elements-theme="vertex"] [data-elements-button]:is(
+  [data-variant="ghost"],
+  [data-variant="outline"],
+  [data-variant="secondary"],
+  [data-variant="link"]
+):focus-visible {
+  color: var(--workspace);
+}
+
+/* Sidebar sections are rounded, like the page's corner beside them. */
+[data-elements-theme="vertex"] [data-slot="sidebar-menu-button"] {
+  border-radius: var(--nav-item-radius);
+}
+
+/* A focused sidebar section: a solid line inside its edge and the glow around it. */
+[data-elements-theme="vertex"] [data-slot="sidebar-menu-button"]:focus-visible {
+  color: var(--workspace);
+  box-shadow: inset 0 0 0 1px var(--workspace), 0 0 0 3px var(--color-workspace-glow);
+}
+
+[data-elements-theme="vertex"] [data-slot="sidebar-menu-button"][data-active]:focus-visible {
+  box-shadow:
+    inset 2px 0 0 var(--workspace),
+    inset 0 0 0 1px var(--workspace),
+    0 0 0 3px var(--color-workspace-glow);
+}
+
+/*
+ * The active page's sidebar section is tinted with the workspace color: a translucent fill, a
+ * workspace-colored rule on its leading edge, and a workspace-colored icon and label. The fill
+ * stays on hover.
+ */
+[data-elements-theme="vertex"] [data-slot="sidebar-menu-button"][data-active] {
+  background-color: var(--color-workspace-active);
+  color: var(--workspace);
+  box-shadow: inset 2px 0 0 var(--workspace);
+}

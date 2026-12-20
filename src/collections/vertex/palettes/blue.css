@@ -1,0 +1,17 @@
+/*
+ * Vertex / Blue: the active workspace identity. The second selector lets an app scope a
+ * workspace to part of the page, for example a server-rendered shell or a side-by-side preview.
+ */
+:root[data-elements-theme="vertex"][data-elements-palette="blue"],
+[data-elements-theme="vertex"] [data-elements-palette="blue"] {
+  --workspace: var(--vertex-blue);
+  --workspace-foreground: oklch(1 0 0);
+  --workspace-muted: color-mix(in oklch, var(--vertex-blue) 8%, var(--background));
+  --workspace-border: color-mix(in oklch, var(--vertex-blue) 40%, var(--background));
+}
+
+:root[data-elements-theme="vertex"][data-elements-palette="blue"].dark,
+[data-elements-theme="vertex"].dark [data-elements-palette="blue"] {
+  --workspace-foreground: oklch(0.16 0 0);
+  --workspace-muted: color-mix(in oklch, var(--vertex-blue) 14%, var(--background));
+}

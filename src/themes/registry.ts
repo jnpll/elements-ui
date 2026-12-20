@@ -2,6 +2,7 @@ import alpha from "../collections/alpha/theme.json" with { type: "json" };
 import britanniae from "../collections/britanniae/theme.json" with { type: "json" };
 import cosmo from "../collections/cosmo/theme.json" with { type: "json" };
 import pantheon from "../collections/pantheon/theme.json" with { type: "json" };
+import vertex from "../collections/vertex/theme.json" with { type: "json" };
 
 export interface ElementsPalette {
   id: string;
@@ -17,7 +18,7 @@ export interface ElementsTheme {
   palettes: readonly ElementsPalette[];
 }
 export interface ElementsThemeSelection { theme: string; palette: string }
-export const elementsThemes: readonly ElementsTheme[] = [alpha, britanniae, cosmo, pantheon];
+export const elementsThemes: readonly ElementsTheme[] = [alpha, britanniae, cosmo, pantheon, vertex];
 export const defaultThemeSelection: ElementsThemeSelection = { theme: "alpha", palette: "000" };
 export const elementsThemeStorageKey = "elements-design-selection";
 
