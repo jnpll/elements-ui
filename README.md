@@ -172,7 +172,7 @@ component files are available as `@jnpll/elements-ui/<name>` after building.
 
 ## Release
 
-Unreleased: Cosmo is redrawn as a flat instrument theme with squared corners, a
+Version 0.6.0 redraws Cosmo as a flat instrument theme with squared corners, a
 tinted sidebar, and identity-colored focus and active states. Every Cosmo palette now
 has the same neutral surfaces and one hue of its own, in place of tinted surfaces. It gains the
 Magnetar N and Magnetar S palettes and the `PageTabs` and `ProgressRing`
