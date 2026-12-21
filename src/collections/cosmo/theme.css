@@ -29,6 +29,8 @@
   --focus-glow: 30%;
   /* How strong the translucent identity fill behind the active page's sidebar section and tab is. */
   --active-tint: 12%;
+  /* The label color of the active sidebar section and tab. */
+  --active-label: var(--workspace);
   /* Sidebar sections and page tabs are rounded, a soft shape in the frame around the page. */
   --nav-item-radius: 0.375rem;
   /*
@@ -52,11 +54,16 @@
 
 :root[data-elements-theme="cosmo"].dark {
   /* On a dark surface the center carries the tint and the edges fall off to the plain tone. */
-  --sidebar-vignette-center: 8%;
+  --sidebar-vignette-center: 5%;
   --sidebar-vignette-edge: 0%;
   /* The garnet and blue are too dark on a dark surface, so dark mode lifts them in the same hues. */
   --magnetar-n: oklch(0.65 0.195 7);
   --magnetar-s: oklch(0.66 0.15 255);
+  /*
+   * On a dark surface the identity color is dimmer than the plain labels beside it, so the active
+   * label is lifted toward white in the same hue: it reads as the brightest label, not the faintest.
+   */
+  --active-label: color-mix(in oklab, var(--workspace) 55%, white);
 }
 
 /* Identity colors as Tailwind utilities: bg-workspace, text-workspace, fill-magnetar-n. */
@@ -237,7 +244,7 @@
  */
 [data-elements-theme="cosmo"] [data-slot="sidebar-menu-button"][data-active] {
   background-color: var(--color-workspace-active);
-  color: var(--workspace);
+  color: var(--active-label);
 }
 
 /*
@@ -250,11 +257,22 @@
 
 [data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] {
   background-color: var(--color-workspace-active);
-  color: var(--workspace);
+  color: var(--active-label);
 }
 
 [data-elements-theme="cosmo"] [data-slot="page-tab"][data-active] [data-slot="page-tab-close"] {
-  color: var(--workspace);
+  color: var(--active-label);
+}
+
+/*
+ * The active sidebar section and tab also carry a semibold label, so they stand out without
+ * relying on color: the fill and the identity color alone are below 3:1 against their neighbours.
+ */
+[data-elements-theme="cosmo"] :is(
+  [data-slot="sidebar-menu-button"][data-active],
+  [data-slot="page-tab"][data-active] [data-slot="page-tab-link"]
+) {
+  font-weight: 600;
 }
 
 [data-elements-theme="cosmo"] :is([data-slot="page-tab-link"], [data-slot="page-tab-close"]):focus-visible {

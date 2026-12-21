@@ -172,6 +172,12 @@ component files are available as `@jnpll/elements-ui/<name>` after building.
 
 ## Release
 
+Version 0.6.2 makes Cosmo's active sidebar item and active page tab stand out
+without relying on color: their label is semibold. In dark mode the active label
+is also lifted toward white in its identity hue (the new `--active-label` token),
+so it is the brightest label rather than the dimmest. The dark sidebar vignette's
+center tint drops from 8% to 5%.
+
 Version 0.6.1 removes the identity-colored rule from the leading edge of Cosmo's
 active sidebar item and active page tab. Both keep their tinted fill and their
 identity-colored icon and label.
