@@ -132,7 +132,7 @@ await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/brita
 await readFile(new URL(import.meta.resolve("@jnpll/elements-ui/collections/britanniae/paper-grain.svg")), "utf8");
 // Cosmo palettes also carry an identity color. Magnetar N and S have no periodic-table tile yet.
 const identityTokens = ["--workspace", "--workspace-border", "--workspace-foreground", "--workspace-muted"];
-for (const [id, elements, extraTokens] of [["cosmo", [2, 10, 18, 36, 54, 86, 118, undefined, undefined], identityTokens], ["pantheon", [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 39, 40, 41], []]]) {
+for (const [id, elements, extraTokens] of [["cosmo", [2, 10, 18, 36, 54, 86, 118, undefined, undefined, undefined], identityTokens], ["pantheon", [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 39, 40, 41], []]]) {
   const paletteTokens = [...expectedTokens, ...extraTokens].sort();
   const theme = JSON.parse(await readFile(new URL(import.meta.resolve(`@jnpll/elements-ui/collections/${id}/theme.json`)), "utf8"));
   assert.deepEqual(theme.palettes.map(palette => palette.element), elements);

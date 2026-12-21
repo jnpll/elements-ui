@@ -241,6 +241,29 @@
       }
     },
     {
+      "id": "magnetar-g",
+      "name": "Magnetar G",
+      "modes": [
+        "light",
+        "dark"
+      ],
+      "stylesheet": "@jnpll/elements-ui/collections/cosmo/palettes/magnetar-g.css",
+      "colors": {
+        "light": {
+          "primary": "var(--foreground)",
+          "primaryForeground": "oklch(1 0 0)",
+          "background": "oklch(0.985 0 0)",
+          "border": "oklch(0 0 0 / 12%)"
+        },
+        "dark": {
+          "primary": "var(--foreground)",
+          "primaryForeground": "oklch(0.16 0 0)",
+          "background": "oklch(0.145 0 0)",
+          "border": "oklch(1 0 0 / 12%)"
+        }
+      }
+    },
+    {
       "id": "magnetar-s",
       "name": "Magnetar S",
       "modes": [
