@@ -46,7 +46,7 @@
       "--active-tint",
       "--nav-item-radius"
     ],
-    "primitives": "Semantic HTML and Base UI on flat surfaces with squared corners, ruled tables, and small mono labels. Every palette has the same neutral surfaces and one hue of its own, which is its primary color and its identity color: used for the active page, focus, and a faint sidebar vignette. Destructive is red, except in Magnetar N and Magnetar S, where it is amber."
+    "primitives": "Semantic HTML and Base UI on flat surfaces with squared corners and rounded buttons, ruled tables, and small mono labels. Every palette has the same neutral surfaces and one hue of its own, which is its primary color and its identity color: used for the active page, focus, and a faint sidebar vignette. Destructive is red, except in Magnetar N and Magnetar S, where it is amber."
   },
   "palettes": [
     {
